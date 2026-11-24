@@ -1,0 +1,48 @@
+
+========================================
+             EVENT BUDGET PLAN          
+========================================
+
+Total Event Budget: Rs. 100000
+
+EXPENSE DETAILS
+----------------------------------------
+
+1. Category :  General
+   Amount : Rs.20000
+
+2. Category :  decoration
+   Amount : Rs.30000
+
+VENDOR DETAILS
+----------------------------------------
+
+1. Vendor Name : food_bank
+   Category    : food
+   Quantity    : 500
+   Unit Price  : Rs. 50
+   Total       : Rs. 25000
+
+2. Vendor Name : jk_dj
+   Category    : Entertainment
+   Quantity    : 2
+   Unit Price  : Rs. 11000
+   Total       : Rs. 22000
+
+CATEGORY-WISE REPORT
+----------------------------------------
+
+General : Rs. 20000
+decoration : Rs. 30000
+food : Rs. 25000
+Entertainment : Rs. 22000
+
+----------------------------------------
+
+Total Expense    : Rs.97000
+remaining Budget : Rs.3000
+Budget used : 97%
+
+========================================
+             END OF REPORT              
+========================================
