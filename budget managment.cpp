@@ -78,6 +78,7 @@ class planner: public Expense
     void display()
     {
         int c,sr=1; // for loop
+        int total=0;
         cout<<"========================================"<<endl;
         cout<<"             ALL EXPENSES               "<<endl;
         cout<<"========================================"<<endl<<endl;
@@ -87,17 +88,18 @@ class planner: public Expense
         for(c=0;c<i;c++)
         {
             cout<<sr<<"       "<<E[c].category<<"             "<<E[c].amount<<endl;
-            total_expense=total_expense+E[c].amount;
+            total=total+E[c].amount;
             sr++;
         }
         for(c=0;c<j;c++)
         {
             cout<<sr<<"       "<<V[c].category<<"             "<<V[c].quantity*V[c].unitPrice<<endl;
-            total_expense=total_expense+(V[c].quantity*V[c].unitPrice);
+            total=total+(V[c].quantity*V[c].unitPrice);
             sr++;
         }
         cout<<"----------------------------------------"<<endl<<endl;
-        cout<<"Total Expense : "<<total_expense<<endl<<endl;
+        cout<<"Total Expense : "<<total<<endl<<endl;
+        total_expense=total;
     }
 
 
