@@ -17,16 +17,14 @@ Event Budget & Vendor Planner is a simple C++ console application. It helps user
 
 ## Menu Options
 
-| Option | Function |
-|---|---|
-| 1 | Add Expense by Amount |
+| 1 | Add Expense by Amount   |
 | 2 | Add Expense by Category |
-| 3 | Add Expense by Vendor |
-| 4 | Display All Expenses |
-| 5 | Check Remaining Budget |
-| 6 | View Complete Report |
-| 7 | Save Budget Plan |
-| 8 | Exit the Program |
+| 3 | Add Expense by Vendor   |
+| 4 | Display All Expenses    |
+| 5 | Check Remaining Budget  |
+| 6 | View Complete Report    |
+| 7 | Save Budget Plan        |
+| 8 | Exit the Program        |
 
 ## C++ Concepts Used
 
@@ -44,7 +42,7 @@ Event Budget & Vendor Planner is a simple C++ console application. It helps user
 
 You need a C++ compiler, such as GCC or MinGW.
 
-1. Save the source code in a file named `main.cpp`.
+1. Save the source code in a file named `budget managment.cpp`.
 2. Open a terminal in the folder containing the file.
 3. Compile the program:
 
@@ -74,13 +72,11 @@ When you select **Save Budget Plan**, the program creates a file named `budget_p
 - Enter vendor names and categories as single words because the program uses `cin` for input.
 - The program saves the report to a text file, but it does not load saved data when it starts again.
 
-## Future Improvements
-
-- Allow names and categories with spaces.
-- Check user input and prevent invalid amounts or quantities.
-- Update expense totals automatically after every new entry.
-- Load previously saved records when the program starts.
-
+## Limitations
+- Names and categories with spaces are not supported.
+- The program can store only a limited number of expenses and vendors.
+- Saved records cannot be loaded automatically when the program starts.
+- Users cannot edit or delete existing expenses.
 ---
 
 **Project:** Event Budget & Vendor Planner  
