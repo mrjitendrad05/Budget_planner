@@ -35,6 +35,11 @@ class planner: public Expense
         cout<<"    Welcome to Event Budget Planner     "<<endl<<endl;
         cout<<"Enter Total Event Budget: ";
         cin>>total_budget;
+        if(total_budget<=0)
+        {
+            cout<<"*******Budget is invalid.********"<<endl<<endl;
+            planner();
+        }
         cout<<endl;
         cout<<"Budget Set Successfully"<<endl;
         cout<<"Your Total Budget is Rs. : "<<total_budget<<endl<<endl;
@@ -58,6 +63,7 @@ class planner: public Expense
         E[i].category="General";
         i++; 
         cout<<"Expense Added Successfully."<<endl;
+        total();
     }
     void add_expense(int am,string cat)
     {
@@ -65,6 +71,7 @@ class planner: public Expense
         E[i].category=cat;
         i++;
         cout<<"Expense Added Successfully."<<endl;
+        total();
     }
     void add_expense(int am_per_unit,string cat,string name,int quanity)
     {
@@ -74,11 +81,11 @@ class planner: public Expense
         V[j].vendorName=name;
         j++;
         cout<<"Vendor Added Successfully."<<endl;
+        total();
     }
     void display()
     {
         int c,sr=1; // for loop
-        int total=0;
         cout<<"========================================"<<endl;
         cout<<"             ALL EXPENSES               "<<endl;
         cout<<"========================================"<<endl<<endl;
@@ -88,17 +95,27 @@ class planner: public Expense
         for(c=0;c<i;c++)
         {
             cout<<sr<<"       "<<E[c].category<<"             "<<E[c].amount<<endl;
-            total=total+E[c].amount;
             sr++;
         }
         for(c=0;c<j;c++)
         {
             cout<<sr<<"       "<<V[c].category<<"             "<<V[c].quantity*V[c].unitPrice<<endl;
-            total=total+(V[c].quantity*V[c].unitPrice);
             sr++;
         }
         cout<<"----------------------------------------"<<endl<<endl;
-        cout<<"Total Expense : "<<total<<endl<<endl;
+        cout<<"Total Expense : "<<total_expense<<endl<<endl;
+    }
+    void total()
+    {
+        int total=0,c;
+        for(c=0;c<i;c++)
+        {
+            total=total+E[c].amount;
+        }
+        for(c=0;c<j;c++)
+        {
+            total=total+(V[c].quantity*V[c].unitPrice);
+        }
         total_expense=total;
     }
 
@@ -252,6 +269,11 @@ int main()
             case 1:
                 cout<<"Enter Amount : ";
                 cin>>amo;
+                if(amo<=0)
+                {
+                    cout<<"********Invaild amount**********"<<endl;
+                    break;
+                }
                 p.add_expense(amo);
                 break;
             case 2:
@@ -259,6 +281,11 @@ int main()
                 cin>>cat;
                 cout<<"Enter Amount : ";
                 cin>>amo;
+                if(amo<=0)
+                {
+                    cout<<"********Invaild amount**********"<<endl;
+                    break;
+                }
                 p.add_expense(amo,cat);
                 break;
             case 3:
@@ -268,8 +295,18 @@ int main()
                 cin>>cat;
                 cout<<"Enter quantity    : ";
                 cin>>quantity;
+                if(quantity<=0)
+                {
+                    cout<<"********Invaild quantity**********"<<endl;
+                    break;
+                }
                 cout<<"Enter per unit amount      : ";
                 cin>>amo;
+                if(amo<=0)
+                {
+                    cout<<"********Invaild amount**********"<<endl;
+                    break;
+                }
                 p.add_expense(amo,cat,ven_Name,quantity);
                 break;
             case 4:
